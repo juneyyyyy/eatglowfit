@@ -1,6 +1,15 @@
 import { useState, useEffect } from 'react'
+import { Facebook, Instagram, YouTube } from './Icons'
 
-function Navbar() {
+const navItems = [
+  { label: 'Home', path: '/' },
+  { label: 'About Me', path: '/about' },
+  { label: 'Client Transformations', path: '/transformations' },
+  { label: 'Packages/Rates', path: '/packages' },
+  { label: 'Subscribe/Contact Us', path: '/contact' },
+]
+
+function Navbar({ currentPath, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -10,36 +19,58 @@ function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  const navigate = (path) => {
+    onNavigate(path)
     setMenuOpen(false)
   }
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-brand" onClick={() => scrollTo('hero')}>
-        <img src="/logo.png" alt="Eat Glow Fit" className="navbar-logo" />
-      </div>
-      <button
-        className={`menu-toggle ${menuOpen ? 'open' : ''}`}
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        <li><button onClick={() => scrollTo('about')}>About</button></li>
-        <li><button onClick={() => scrollTo('services')}>Programs</button></li>
-        <li><button onClick={() => scrollTo('testimonials')}>Testimonials</button></li>
-        <li>
-          <a href="https://calendly.com/glow-fit-with-me/30min" target="_blank" rel="noopener noreferrer" className="nav-cta">
-            Book a Call
+    <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
+      <div className="header-top">
+        <div className="header-socials" aria-label="Social links">
+          <a href="https://www.facebook.com/profile.php?id=61557344499892" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <Facebook size={18} />
           </a>
-        </li>
-      </ul>
-    </nav>
+          <a href="https://www.instagram.com/eatglowfit.arthi" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <Instagram size={18} />
+          </a>
+          <a href="https://www.youtube.com/@eatglowfit_arthi" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <YouTube size={18} />
+          </a>
+        </div>
+        <button className="header-brand" onClick={() => navigate('/')}>
+          <img src="/logo.png" alt="Eat Glow Fit with Arthi" className="navbar-logo" />
+          <span>Eat Glow Fit With Arthi</span>
+        </button>
+        <button className="header-profile" onClick={() => navigate('/contact')} aria-label="Contact Eat Glow Fit">
+          <span></span>
+        </button>
+      </div>
+      <nav className="navbar" aria-label="Primary navigation">
+        <button
+          className={`menu-toggle ${menuOpen ? 'open' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+          {navItems.map((item) => (
+            <li key={item.path}>
+              <button
+                className={currentPath === item.path ? 'active' : ''}
+                onClick={() => navigate(item.path)}
+                aria-current={currentPath === item.path ? 'page' : undefined}
+              >
+                {item.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   )
 }
 

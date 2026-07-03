@@ -1,40 +1,35 @@
-import { Play } from './Icons'
 import arthiPhoto from '../assets/arthi.jpg'
 
 function About() {
   return (
     <section id="about" className="about">
       <div className="section-header">
-        <p className="section-label">About</p>
+        <p className="section-label">About Me</p>
         <h2>Meet Arthi</h2>
+        <p className="section-subtitle">
+          Placeholder copy for now. This section can be updated with Arthi's full
+          story, credentials, and coaching philosophy when the final bio is ready.
+        </p>
       </div>
       <div className="about-content">
         <div className="about-image">
-          <img src={arthiPhoto} alt="Eat Glow Fit Coaching" className="about-photo" />
+          <img src={arthiPhoto} alt="Arthi from Eat Glow Fit" className="about-photo" />
         </div>
         <div className="about-text">
           <p>
-            I know what it feels like to struggle — to juggle a demanding career, a busy
-            family life, and still try to show up for your own health. That struggle is
-            exactly what led me to coaching. I needed guidance myself, and when I found
-            the right approach, everything changed.
+            Arthi is a certified nutrition and fitness coach helping clients create
+            practical, sustainable routines around food, movement, sleep, stress,
+            and everyday life.
           </p>
           <p>
-            Now I help working professionals who feel the same way. My focus is on
-            realistic, sustainable plans that fit into your actual lifestyle — not an
-            imaginary one. I've dedicated myself to integrating balanced nutrition and
-            effective workouts into the rhythm of a busy life, because I believe taking
-            care of yourself shouldn't require giving up everything else.
+            This placeholder section is intentionally simple until the final About
+            Me content is written. The design leaves room for a personal story,
+            certification details, and a short welcome video.
           </p>
-          <div className="about-video">
-            <a href="https://youtu.be/5XIb8SG0Zww" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <Play size={16} /> Watch My Story
-            </a>
-          </div>
           <div className="about-pills">
-            <span className="pill">Meal Plans</span>
-            <span className="pill">Fitness Coaching</span>
-            <span className="pill">Glow & Wellness</span>
+            <span className="pill">Nutrition Coaching</span>
+            <span className="pill">Habit Support</span>
+            <span className="pill">Fitness Guidance</span>
           </div>
         </div>
       </div>

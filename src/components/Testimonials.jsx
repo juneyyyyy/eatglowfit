@@ -20,8 +20,8 @@ function Testimonials() {
   return (
     <section id="testimonials" className="testimonials">
       <div className="section-header">
-        <p className="section-label">Testimonials</p>
-        <h2>What Clients Say</h2>
+        <p className="section-label">Client Transformations</p>
+        <h2>Results From Real Clients</h2>
       </div>
       <div className="testimonials-grid">
         {testimonials.map((t, i) => (
