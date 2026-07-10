@@ -4,10 +4,11 @@ function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="section-header">
-        <p className="section-label">Get Started</p>
-        <h2>Ready to Transform?</h2>
+        <p className="section-label">Subscribe/Contact Us</p>
+        <h2>Ready To Get Started?</h2>
         <p className="section-subtitle">
-          Book a free 30-minute clarity call or send a message — let's talk about your goals.
+          Book a free 30-minute clarity call or send a message. We will talk
+          through your goals, schedule, food preferences, and best-fit package.
         </p>
       </div>
       <div className="contact-actions">
@@ -22,7 +23,7 @@ function Contact() {
           </div>
           <h3>Book a Free Clarity Call</h3>
           <p>Schedule a 30-minute call to discuss your goals and find the right program for you.</p>
-          <span className="contact-action-btn">Book Now &rarr;</span>
+          <span className="contact-action-btn">Book Now</span>
         </a>
         <a
           href="https://wa.me/message/P4GGRLGGGNYHH1"
@@ -34,8 +35,17 @@ function Contact() {
             <WhatsApp size={28} />
           </div>
           <h3>Message on WhatsApp</h3>
-          <p>Have a quick question? Send a message and I'll get back to you as soon as I can.</p>
-          <span className="contact-action-btn">Message Now &rarr;</span>
+          <p>Have a quick question? Send a message and I will get back to you as soon as I can.</p>
+          <span className="contact-action-btn">Message Now</span>
+        </a>
+      </div>
+      <div className="subscribe-strip">
+        <div>
+          <p className="section-label">Stay Connected</p>
+          <h3>Nutrition, fitness, and habit tips from Eat Glow Fit</h3>
+        </div>
+        <a href="https://calendly.com/glow-fit-with-me/30min" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+          Join The List
         </a>
       </div>
       <div className="contact-socials">
