@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Facebook, Instagram, YouTube } from './Icons'
 
-function Navbar() {
+function Navbar({ currentPath, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -11,8 +11,8 @@ function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  const navigate = (path) => {
+    onNavigate(path)
     setMenuOpen(false)
   }
 
@@ -30,11 +30,11 @@ function Navbar() {
             <YouTube size={18} />
           </a>
         </div>
-        <button className="header-brand" onClick={() => scrollTo('hero')}>
+        <button className="header-brand" onClick={() => navigate('/')}>
           <img src="/logo.png" alt="Eat Glow Fit with Arthi" className="navbar-logo" />
           <span>Eat Glow Fit With Arthi</span>
         </button>
-        <button className="header-profile" onClick={() => scrollTo('contact')} aria-label="Contact Eat Glow Fit">
+        <button className="header-profile" onClick={() => navigate('/contact')} aria-label="Contact Eat Glow Fit">
           <span></span>
         </button>
       </div>
@@ -49,11 +49,23 @@ function Navbar() {
         <span></span>
       </button>
       <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-        <li><button onClick={() => scrollTo('hero')}>Home</button></li>
-        <li><button onClick={() => scrollTo('about')}>About Me</button></li>
-        <li><button onClick={() => scrollTo('testimonials')}>Client Transformations</button></li>
-        <li><button onClick={() => scrollTo('services')}>Packages/Rates</button></li>
-        <li><button onClick={() => scrollTo('contact')}>Subscribe/Contact Us</button></li>
+        {[
+          ['/', 'Home'],
+          ['/about', 'About Me'],
+          ['/transformations', 'Client Transformations'],
+          ['/packages', 'Packages/Rates'],
+          ['/contact', 'Subscribe/Contact Us'],
+        ].map(([path, label]) => (
+          <li key={path}>
+            <button
+              className={currentPath === path ? 'active' : undefined}
+              aria-current={currentPath === path ? 'page' : undefined}
+              onClick={() => navigate(path)}
+            >
+              {label}
+            </button>
+          </li>
+        ))}
       </ul>
       </nav>
     </header>

@@ -1,3 +1,4 @@
+import Faq from './Faq'
 import { Check } from './Icons'
 
 const programs = [
@@ -7,10 +8,10 @@ const programs = [
     subtitle: 'Individual or Couples',
     description: 'A fully customized 12-week experience for busy people or clients with dietary restrictions who want a simple, structured plan that removes the guesswork.',
     features: [
-      '60-90 minute onboarding consultation',
+      'One-hour onboarding consultation',
       'Weekly personalized meal planning',
       'Optional grocery lists, recipes, and meal prep guidance',
-      'Weekly private coaching calls',
+      'Weekly private 30-minute Google Meet calls',
       'Daily WhatsApp support during daytime hours',
       'Customized home-friendly or gym-based workouts',
       'Lifestyle and habit integration around sleep, stress, and emotional eating',
@@ -42,9 +43,83 @@ const comparison = [
   ['Group Size', 'Minimum of 3', 'Individual or couples'],
   ['Kickoff Call', '1 comprehensive 1:1 call', '1 comprehensive 1:1 call'],
   ['Weekly Check-Ins', 'Group check-ins', 'Personalized 1:1 calls'],
-  ['Meal Planning', 'Meal plans and general guidance', 'Personalized weekly meal plans, grocery lists, recipes, and prep guidance if preferred'],
+  ['Meal Planning', 'Meal plans and general guidance', 'Personalized weekly meal plans, recipes, and prep guidance with optional grocery lists ($20 extra)'],
   ['Workouts', 'Recorded workouts or charts', 'Custom workouts and charts as necessary'],
   ['WhatsApp Support', 'Support and motivation', 'Direct personalized support'],
+]
+
+const faqs = [
+  {
+    question: 'Who is your coaching best suited for?',
+    answer: (
+      <p>
+        I primarily coach busy women and moms who want to lose weight, feel stronger,
+        and build sustainable habits without extreme diets or sacrificing family time.
+        I also coach young women, men, and couples working toward their goals together.
+      </p>
+    ),
+  },
+  {
+    question: 'What does the 1:1 coaching package include?',
+    answer: (
+      <ul>
+        <li><strong>One-hour consultation.</strong> We plan for everyday life, including vacations, dining out, and sick days.</li>
+        <li><strong>Weekly meal plans.</strong> I tailor each plan to your tastes, schedule, and family routine.</li>
+        <li><strong>Weekly 30-minute Google Meet calls.</strong> We work on mindset, habits, and accountability.</li>
+        <li><strong>Daily support and home workouts.</strong> You get WhatsApp support, fitness app access, workout charts, and exercise videos.</li>
+        <li><strong>Optional extras.</strong> You can add weekly grocery lists or live strength training sessions on Zoom for an additional fee.</li>
+      </ul>
+    ),
+  },
+  {
+    question: 'Will I get a generic workout and diet plan?',
+    answer: (
+      <>
+        <p>No. I plan meals around what you and your family enjoy so you won’t need to cook separate dishes. I tailor home workouts to your current fitness level.</p>
+        <p>Our weekly 30-minute calls are the heart of 1:1 coaching. They give you a confidential space to explore emotional triggers, understand your eating habits, and build accountability without judgment.</p>
+      </>
+    ),
+  },
+  {
+    question: 'How much do coaching packages and add-ons cost?',
+    answer: (
+      <>
+        <strong>12-week packages</strong>
+        <ul>
+          <li><strong>1:1 coaching — $480</strong> ($40 per week).</li>
+          <li><strong>Couples coaching — 50% off the second package</strong> when partners have similar nutrition needs.</li>
+          <li><strong>Maintenance — $240</strong> after your initial program, including calls and updated meal plans every two weeks plus ongoing WhatsApp support.</li>
+        </ul>
+        <strong>Optional add-ons</strong>
+        <ul>
+          <li><strong>$20 total</strong> for custom weekly grocery lists throughout the 12-week program.</li>
+          <li><strong>$20 per session</strong> for a one-hour live Zoom workout with feedback on your form.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    question: 'Do you offer any discounts?',
+    answer: (
+      <>
+        <p>I don’t offer a standard discount on first-time individual 1:1 packages. I do offer these savings for returning clients and couples.</p>
+        <ul>
+          <li><strong>Renewals.</strong> Save 5% on your second 12-week package, 7% on your third, and 10% on each subsequent package.</li>
+          <li><strong>Couples.</strong> Partners with similar nutrition needs get 50% off the second package.</li>
+          <li><strong>Maintenance.</strong> After your initial program, you can switch to 12 weeks of maintenance for $240, half the regular 1:1 rate.</li>
+        </ul>
+        <p>I also announce occasional promotions on <a href="https://www.instagram.com/eatglowfit.arthi">Instagram</a> around New Year’s, International Women’s Day, and Thanksgiving.</p>
+      </>
+    ),
+  },
+  {
+    question: 'How long do we work together?',
+    answer: <p>Each signature program lasts 12 weeks. During your clarity call, we’ll discuss whether 12 or 24 weeks makes sense for your goals and gives you enough time to build lasting habits.</p>,
+  },
+  {
+    question: 'What happens after my initial coaching commitment ends?',
+    answer: <p>After 12 or 24 weeks, you can move into a 12-week maintenance package for $240. We’ll meet and update your meal plan every two weeks. You’ll also have ongoing WhatsApp support as you learn to maintain your results independently.</p>,
+  },
 ]
 
 function Services({ onNavigate }) {
@@ -120,6 +195,7 @@ function Services({ onNavigate }) {
           </table>
         </div>
       </div>
+      <Faq items={faqs} />
     </section>
   )
 }
