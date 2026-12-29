@@ -344,72 +344,128 @@
 
 /* ===== ABOUT ===== */
 .about {
-  padding: 110px 40px;
-  background: var(--white);
+  padding: 150px 5% 90px;
+  background: linear-gradient(180deg, #fbf8fb, #f8f4ed);
+  line-height: 1.8;
+  color: var(--text-light);
 }
 
-.about-content {
+.about > div {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.about-story {
   display: grid;
-  grid-template-columns: minmax(260px, 360px) minmax(0, 560px);
-  gap: 56px;
-  align-items: center;
-  max-width: 980px;
-  margin: 0 auto;
+  grid-template-columns: 48% 6% 46%;
+  margin-bottom: 42px;
 }
 
-.about-photo {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: center top;
-  box-shadow: var(--shadow-lg);
+.about-story h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  margin-bottom: 22px;
 }
 
-.about-text p {
-  margin-bottom: 18px;
-  color: var(--text-light);
-  font-size: 1rem;
-  line-height: 1.85;
-}
-
-.about-image {
-  width: min(100%, 360px);
-  margin: auto;
-  text-align: center;
-  color: var(--text-light);
-}
-
-.about-image strong {
+.about-story h1::after {
+  content: '';
   display: block;
-  margin: 22px 0 4px;
+  width: 64px;
+  height: 3px;
+  background: var(--gold);
+}
+
+.about-portrait {
+  grid-column: 3;
+  align-self: start;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+}
+
+.about-story blockquote {
+  grid-column: 1 / 3;
+  position: relative;
+  display: grid;
+  align-items: center;
+  margin: 0 -12% 0 0;
+  border: 12px solid #faf6f6;
+  border-radius: 28px;
+  padding: 14% 24% 14% 10%;
+  background: var(--purple-pale);
+  color: var(--purple-dark);
+  font: italic clamp(2rem, 4vw, 3.4rem)/1.2 Georgia, serif;
+}
+
+.about-bio {
+  position: relative;
+  padding: 20px 0 0 18%;
+}
+
+.about-signature {
+  margin: 12px 0 20px;
+  padding: 18px 6% 14px;
+  border-radius: var(--radius);
+  background: white;
+  color: var(--purple-dark);
+  font: 400 clamp(4rem, 7vw, 6rem)/1 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: .06em;
+}
+
+.about-signature span {
+  display: block;
+  text-align: right;
+  color: var(--purple);
+  font: 400 .6em/1.1 Allura, cursive;
+  letter-spacing: normal;
+}
+
+.about-intro {
+  font-size: 1.15rem;
+  color: var(--purple);
+}
+
+.about strong {
   color: var(--purple-dark);
 }
 
-.about-text h3 {
-  font-size: 1.55rem;
-  margin-bottom: 12px;
-  color: var(--purple-dark);
+.about-story p,
+.about-coaching p {
+  margin-bottom: 20px;
 }
 
 .about-coaching {
-  max-width: 980px;
-  margin: 40px auto 0;
-  padding: clamp(20px, 5vw, 52px);
-  border-radius: 18px;
-  background: var(--purple-pale);
+  background: white;
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 44px);
+  margin-top: 18px;
+  box-shadow: var(--shadow-md);
 }
 
 .about-coaching ul {
-  list-style: disc;
   padding-left: 1.3rem;
   margin-bottom: 20px;
-  line-height: 1.7;
-  color: var(--purple-dark);
+}
+
+.about-coaching li::marker {
+  color: var(--purple);
 }
 
 .about-coaching li + li {
-  margin-top: 8px;
+  margin-top: 12px;
+}
+
+.about-details {
+  margin-top: 32px;
+  color: var(--purple-dark);
+  text-align: center;
+  font-size: 0.94rem;
 }
 
 .about-actions {
@@ -417,24 +473,6 @@
   flex-wrap: wrap;
   gap: 12px;
   text-align: center;
-}
-
-.about-pills {
-  justify-content: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
-}
-
-.pill {
-  padding: 9px 15px;
-  border: 1px solid rgba(74, 25, 66, 0.12);
-  border-radius: 999px;
-  background: var(--purple-pale);
-  color: var(--purple-dark);
-  font-size: 0.82rem;
-  font-weight: 700;
 }
 
 /* ===== SERVICES ===== */
@@ -999,15 +1037,43 @@
     padding-top: 142px;
   }
 
-  .about-content,
   .programs-grid,
   .contact-actions,
   .testimonials-grid {
     grid-template-columns: 1fr;
   }
 
-  .about-content {
-    gap: 34px;
+  .about-story {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-story blockquote {
+    margin: 0;
+    border: 0;
+    padding: 32px;
+  }
+
+  .about-bio {
+    padding: 0;
+  }
+
+  .about-portrait {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .about-signature {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+
+  .about-story blockquote {
+    margin-bottom: 24px;
+  }
+
+  .about-actions .btn {
+    width: 100%;
   }
 
   .program-card,
