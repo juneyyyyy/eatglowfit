@@ -1,8 +1,15 @@
+import { newsletter } from './newsletter.js'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.private/**', '**/*.sqlite*'] } },
   plugins: [
+    {
+      name: 'newsletter',
+      configureServer(server) { server.middlewares.use(newsletter()) },
+      configurePreviewServer(server) { server.middlewares.use(newsletter()) },
+    },
     react(),
     {
       name: 'static-tab-pages',

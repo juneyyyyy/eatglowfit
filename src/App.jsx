@@ -1,3 +1,4 @@
+import Newsletter from './components/Newsletter'
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -45,7 +46,8 @@ function App() {
       <main className="page-main">
         <Page onNavigate={navigate} />
       </main>
-      <Footer />
+      <Newsletter />
+      <Footer key={path} />
     </>
   )
 }

@@ -1,28 +1,28 @@
+import portrait from '../assets/arthi.jpg'
+
 function Hero({ onNavigate }) {
   return (
-    <section id="hero" className="hero">
-      <div className="hero-overlay" />
-      <div className="hero-content">
-        <img src="/logo.png" alt="Eat Glow Fit with Arthi" className="hero-logo" />
-        <p className="hero-kicker">Certified Nutrition & Fitness Coach</p>
-        <h1>12-Week Coaching For Real-Life Weight Loss</h1>
+    <section className="hero">
+      <div>
+        <p className="section-label">Online nutrition & fitness coaching</p>
+        <h1>Indian food. <br />Everyday fitness. <br /><em>Your rhythm.</em></h1>
         <p className="hero-description">
-          Personalized meal planning, accountability, habit coaching, and workout
-          guidance for busy Indian women, couples, friends, and families.
+          Keep the dal, rice and family dinners. Build a meal plan and a workout
+          routine around your life, with personal coaching from Arthi.
         </p>
-        <ul className="hero-highlights">
-          <li>Custom plans built around cultural foods and your schedule</li>
-          <li>Weekly check-ins, coaching calls, and WhatsApp support</li>
-          <li>Simple, sustainable structure for losing 15 to 20 lbs</li>
-        </ul>
         <div className="hero-buttons">
-          <a href="https://calendly.com/glow-fit-with-me/30min" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            Book a Free Clarity Call
-          </a>
-          <button className="btn btn-secondary" onClick={() => onNavigate('/packages')}>
-            Explore Packages
-          </button>
+          <button className="btn btn-primary" onClick={() => onNavigate('/packages')}>Explore programs →</button>
+          <a href="/about">Meet Arthi</a>
         </div>
+      </div>
+      <figure>
+        <img src={portrait} alt="Arthi Geetha Sundar, founder of EatGlowFit" fetchPriority="high" />
+        <figcaption>Arthi Geetha Sundar <span>Nutrition & fitness coach</span></figcaption>
+      </figure>
+      <div className="coaching-notes">
+        <div><h2>Familiar meals</h2><p>Plan around the Indian dishes you already cook and share at home.</p></div>
+        <div><h2>Movement at home</h2><p>Fit strength and movement into a busy day with guided workouts.</p></div>
+        <div><h2>Weekly support</h2><p>Stay connected with check-ins and WhatsApp support across the US and India.</p></div>
       </div>
     </section>
   )

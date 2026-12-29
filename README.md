@@ -89,3 +89,16 @@ src/
 ## Content And Links
 
 The site uses local brand and coach imagery from `public/` and `src/assets/`. External calls to action point to Calendly, WhatsApp, YouTube, Instagram, Facebook, and LinkedIn.
+
+## Newsletter signups
+
+Use Node 24 with npm run build and npm start. The server serves dist and accepts
+POST /api/newsletter. Set PORT (default 3000) and NEWSLETTER_DIR to a private,
+persistent directory on a single server. The default database is
+.private/newsletter.sqlite, table subscribers (email, joined_at in UTC).
+Keep the database outside dist and public. The dev and preview servers use the
+same storage setting. A static-only deployment needs a separate API.
+
+This collects addresses only. Connect a mailing provider for campaigns and
+unsubscribe handling. Apply request limits at the hosting proxy before launch.
+Pinterest sharing needs a publicly reachable page and image.

@@ -1,15 +1,7 @@
-import { useState, useEffect } from 'react'
-import { Facebook, Instagram, YouTube } from './Icons'
+import { useState } from 'react'
 
 function Navbar({ currentPath, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   const navigate = (path) => {
     onNavigate(path)
@@ -17,32 +9,16 @@ function Navbar({ currentPath, onNavigate }) {
   }
 
   return (
-    <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
-      <div className="header-top">
-        <div className="header-socials" aria-label="Social links">
-          <a href="https://www.facebook.com/profile.php?id=61557344499892" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <Facebook size={18} />
-          </a>
-          <a href="https://www.instagram.com/eatglowfit.arthi" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <Instagram size={18} />
-          </a>
-          <a href="https://www.youtube.com/@eatglowfit_arthi" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <YouTube size={18} />
-          </a>
-        </div>
-        <button className="header-brand" onClick={() => navigate('/')}>
-          <img src="/logo.png" alt="Eat Glow Fit with Arthi" className="navbar-logo" />
-          <span>Eat Glow Fit With Arthi</span>
-        </button>
-        <button className="header-profile" onClick={() => navigate('/contact')} aria-label="Contact Eat Glow Fit">
-          <span></span>
-        </button>
-      </div>
+    <header className="site-header">
+      <a className="header-brand" href="/">
+        <img src="/logo.png" alt="" width="48" height="48" />
+        EatGlowFit
+      </a>
       <nav className="navbar" aria-label="Primary navigation">
       <button
         className={`menu-toggle ${menuOpen ? 'open' : ''}`}
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle menu"
+        aria-label="Toggle menu" aria-expanded={menuOpen}
       >
         <span></span>
         <span></span>
@@ -52,9 +28,9 @@ function Navbar({ currentPath, onNavigate }) {
         {[
           ['/', 'Home'],
           ['/about', 'About Me'],
-          ['/transformations', 'Client Transformations'],
-          ['/packages', 'Packages/Rates'],
-          ['/contact', 'Subscribe/Contact Us'],
+          ['/transformations', 'Client Stories'],
+          ['/packages', 'Programs'],
+          ['/contact', 'Contact'],
         ].map(([path, label]) => (
           <li key={path}>
             <button
@@ -68,6 +44,7 @@ function Navbar({ currentPath, onNavigate }) {
         ))}
       </ul>
       </nav>
+      <a className="btn btn-primary" href="https://calendly.com/glow-fit-with-me/30min" target="_blank" rel="noopener noreferrer">Book a free call</a>
     </header>
   )
 }

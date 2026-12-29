@@ -21,7 +21,7 @@ function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="section-header">
-        <p className="section-label">Subscribe/Contact Us</p>
+        <p className="section-label">Contact</p>
         <h2>Ready To Get Started?</h2>
         <p className="section-subtitle">
           Book a free 30-minute clarity call or send a message. We will talk
@@ -57,15 +57,6 @@ function Contact() {
         </a>
       </div>
       <Faq items={faqs} />
-      <div className="subscribe-strip">
-        <div>
-          <p className="section-label">Stay Connected</p>
-          <h3>Nutrition, fitness, and habit tips from Eat Glow Fit</h3>
-        </div>
-        <a href="https://calendly.com/glow-fit-with-me/30min" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-          Join The List
-        </a>
-      </div>
       <div className="contact-socials">
         <a href="https://www.instagram.com/eatglowfit.arthi" target="_blank" rel="noopener noreferrer" className="social-link">
           <Instagram size={18} /> Instagram
