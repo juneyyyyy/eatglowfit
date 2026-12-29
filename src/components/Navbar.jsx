@@ -11,8 +11,8 @@ function Navbar({ currentPath, onNavigate }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const navigate = (path) => {
-    onNavigate(path)
+  const navigate = (event) => {
+    onNavigate(event)
     setMenuOpen(false)
   }
 
@@ -30,19 +30,19 @@ function Navbar({ currentPath, onNavigate }) {
             <YouTube size={18} />
           </a>
         </div>
-        <button className="header-brand" onClick={() => navigate('/')}>
+        <a className="header-brand" href="/" onClick={navigate}>
           <img src="/logo.png" alt="Eat Glow Fit with Arthi" className="navbar-logo" />
           <span>Eat Glow Fit With Arthi</span>
-        </button>
-        <button className="header-profile" onClick={() => navigate('/contact')} aria-label="Contact Eat Glow Fit">
+        </a>
+        <a className="header-profile" href="/contact" onClick={navigate} aria-label="Contact Eat Glow Fit">
           <span></span>
-        </button>
+        </a>
       </div>
       <nav className="navbar" aria-label="Primary navigation">
       <button
         className={`menu-toggle ${menuOpen ? 'open' : ''}`}
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle menu"
+        aria-label="Toggle menu" aria-expanded={menuOpen}
       >
         <span></span>
         <span></span>
@@ -57,13 +57,13 @@ function Navbar({ currentPath, onNavigate }) {
           ['/contact', 'Subscribe/Contact Us'],
         ].map(([path, label]) => (
           <li key={path}>
-            <button
+            <a
               className={currentPath === path ? 'active' : undefined}
               aria-current={currentPath === path ? 'page' : undefined}
-              onClick={() => navigate(path)}
+              href={path} onClick={navigate}
             >
               {label}
-            </button>
+            </a>
           </li>
         ))}
       </ul>

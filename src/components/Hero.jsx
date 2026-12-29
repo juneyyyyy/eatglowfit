@@ -19,9 +19,9 @@ function Hero({ onNavigate }) {
           <a href="https://calendly.com/glow-fit-with-me/30min" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
             Book a Free Clarity Call
           </a>
-          <button className="btn btn-secondary" onClick={() => onNavigate('/packages')}>
+          <a className="btn btn-secondary" href="/packages" onClick={onNavigate}>
             Explore Packages
-          </button>
+          </a>
         </div>
       </div>
     </section>

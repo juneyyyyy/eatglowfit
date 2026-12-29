@@ -40,7 +40,7 @@ function Contact() {
           </div>
           <h3>Book a Free Clarity Call</h3>
           <p>Schedule a 30-minute call to discuss your goals and find the right program for you.</p>
-          <span className="contact-action-btn">Book Now</span>
+          <span className="btn btn-outline contact-action-btn">Book Now</span>
         </a>
         <a
           href="https://wa.me/message/P4GGRLGGGNYHH1"
@@ -53,7 +53,7 @@ function Contact() {
           </div>
           <h3>Message on WhatsApp</h3>
           <p>Have a quick question? Send a message and I will get back to you as soon as I can.</p>
-          <span className="contact-action-btn">Message Now</span>
+          <span className="btn btn-outline contact-action-btn">Message Now</span>
         </a>
       </div>
       <Faq items={faqs} />

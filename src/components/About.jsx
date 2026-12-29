@@ -1,4 +1,5 @@
-import arthiPhoto from '../assets/arthi.jpg'
+import arthiPhoto from '../assets/arthi-yellow.jpeg'
+import parkPhoto from '../assets/arthi-park.jpeg'
 
 function About({ onNavigate }) {
   return (
@@ -31,7 +32,7 @@ function About({ onNavigate }) {
           <img src={arthiPhoto} alt="Arthi Geetha Sundar" />
           <figcaption className="about-signature">Arthi <span>Geetha Sundar</span></figcaption>
         </figure>
-        <blockquote>“Coach first, never an influencer.”</blockquote>
+        <img className="about-park" src={parkPhoto} alt="Arthi and a woman smiling together by a swing in a park" loading="lazy" width="518" height="641" />
         <div className="about-bio">
           <p>
             Knowing that my PCOS and insulin resistance already put me
@@ -79,9 +80,9 @@ function About({ onNavigate }) {
           your free, zero-pressure clarity call below! 👇
         </p>
         <div className="about-actions">
-          <button className="btn btn-primary" onClick={() => onNavigate('/packages')}>
+          <a className="btn btn-primary" href="/packages" onClick={onNavigate}>
             Explore Coaching Programs
-          </button>
+          </a>
           <a className="btn btn-outline" href="https://calendly.com/glow-fit-with-me/30min"
             target="_blank" rel="noopener noreferrer">
             Book a Free Clarity Call

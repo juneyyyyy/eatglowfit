@@ -24,7 +24,10 @@ function App() {
   const [path, setPath] = useState(currentPath)
   const Page = routes[path] || Hero
 
-  const navigate = (nextPath) => {
+  const navigate = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    const nextPath = event.currentTarget.pathname
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath)
     }

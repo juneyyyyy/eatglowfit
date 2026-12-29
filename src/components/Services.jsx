@@ -153,12 +153,12 @@ function Services({ onNavigate }) {
               ))}
             </ul>
             <p className="program-best-for"><strong>Best for:</strong> {program.bestFor}</p>
-            <button
-              onClick={() => onNavigate('/contact')}
+            <a
+              href="/contact" onClick={onNavigate}
               className={`btn ${program.highlighted ? 'btn-primary' : 'btn-outline'} program-cta`}
             >
               Start Here
-            </button>
+            </a>
           </article>
         ))}
       </div>
