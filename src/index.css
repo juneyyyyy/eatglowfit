@@ -59,7 +59,16 @@ a {
 
 button {
   cursor: pointer;
-  font-family: inherit;
+  appearance: none;
+  font: inherit;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
 img {
