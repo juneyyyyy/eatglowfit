@@ -16,8 +16,12 @@ const routes = {
   '/contact': Contact,
 }
 
+function currentPath() {
+  return window.location.pathname.replace(/\/+$/, '') || '/'
+}
+
 function App() {
-  const [path, setPath] = useState(window.location.pathname)
+  const [path, setPath] = useState(currentPath)
   const Page = routes[path] || Hero
 
   const navigate = (nextPath) => {
@@ -30,7 +34,7 @@ function App() {
   }
 
   useEffect(() => {
-    const onPopState = () => setPath(window.location.pathname)
+    const onPopState = () => setPath(currentPath())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])

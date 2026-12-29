@@ -3,72 +3,81 @@ import arthiPhoto from '../assets/arthi.jpg'
 function About({ onNavigate }) {
   return (
     <section id="about" className="about">
-      <div className="section-header">
-        <p className="section-label">About Me</p>
-        <h2>Hi! I’m Arthi Geetha Sundar</h2>
-        <p className="section-subtitle">I’m the founder of <strong>EatGlowFit</strong>, an engineer by profession, a health coach by passion, and a mom to two teenage boys and two cats. 🐾</p>
-      </div>
-      <div className="about-content">
-        <div className="about-image">
-          <img src={arthiPhoto} alt="Arthi" className="about-photo" />
-          <strong>Founder, EatGlowFit</strong>
-          <p>📍 Based in the USA · 100% virtual coaching worldwide</p>
-          <div className="about-pills">
-            {['Fat Loss', 'Metabolic Health', 'Hormone Health', 'Fitness'].map(topic => (
-              <span key={topic} className="pill">{topic}</span>
-            ))}
-          </div>
-        </div>
-        <div className="about-text">
-          <h3>My health journey</h3>
-          <p>
-            I dedicate my coaching practice to my mom, <strong>Geetha</strong>.
-            Her seven-year battle with stage IV breast cancer, my dad’s heart bypass
-            surgery, my family’s history of diabetes, and my own 20-year journey with
-            PCOS and insulin resistance taught me how precious our health truly is.
+      <div className="about-story">
+        <div className="about-opening">
+          <h1>About Me</h1>
+          <p className="about-intro">
+            Hi! I’m <strong>Arthi Geetha Sundar</strong>—founder of EatGlowFit, engineer by profession,
+            health coach by passion, and mom of two teenage boys and two cats. 🐾
           </p>
           <p>
-            In 2020, amid the stress of life as a busy mom, my insulin resistance
-            flared up again. Working with my own health coach changed everything.
-            With weekly accountability and nutrition tailored to my body, I lost{' '}
-            <strong>50 lbs in 9 months</strong> and have kept the weight off ever since. 💪
+            I dedicate my coaching practice to my mom, <strong>Geetha</strong>. My journey started at 23,
+            when I was diagnosed with PCOS and insulin resistance. Even with the limited resources
+            available at that time, I managed to bring it under control holistically through diet,
+            exercise, and a complete lifestyle change.
           </p>
-          <h3>How I became a coach</h3>
           <p>
-            Experiencing firsthand how life-changing the right coach can be inspired
-            me to complete an <strong>18-month diploma in nutrition and fitness</strong>.
-            Over the past four years, I’ve helped <strong>300+ women, men, and couples</strong>{' '}
-            across the USA, Canada, and India reset their health through 1:1 coaching.
+            Protecting my health has always been deeply personal. With my dad developing diabetes
+            at 28 and undergoing heart bypass surgery at 50, diabetes and heart disease run strong
+            in my family.
+          </p>
+          <p>
+            Then came the completely unexpected: my mom was diagnosed with Stage 4
+            breast cancer at 52—the very first person in her generation—and fought bravely for 7
+            years before passing away.
           </p>
         </div>
+        <figure className="about-portrait">
+          <img src={arthiPhoto} alt="Arthi Geetha Sundar" />
+          <figcaption className="about-signature">Arthi <span>Geetha Sundar</span></figcaption>
+        </figure>
+        <blockquote>“Coach first, never an influencer.”</blockquote>
+        <div className="about-bio">
+          <p>
+            Knowing that my PCOS and insulin resistance already put me
+            at higher risk, and seeing that health challenges aren't just about family history,
+            I take my health seriously and am deeply passionate about spreading awareness.
+          </p>
+          <p>
+            When stress and busy mom-life caused my insulin resistance to flare up again in 2020,
+            hiring my own health coach changed everything. With weekly accountability and nutrition
+            tailored to my body, I lost <strong>50 lbs in 9 months</strong>—and have maintained it ever since. 💪
+          </p>
+          <p>
+            Inspired by how vital a coach's support truly is, I earned an <strong>18-month diploma
+            in nutrition and fitness</strong>. Over the past 4 years, I’ve helped 300+ women, men,
+            and couples across the USA, Canada, and India reset their health through 1:1 coaching.
+          </p>
+        </div>
       </div>
-      <div className="about-coaching about-text">
-        <h3>How I can support you</h3>
+      <div className="about-coaching">
         <p>
-          My approach to sustainable fat loss goes beyond how much you eat and exercise.
-          It also takes your metabolism, hormonal health, and mindset into account.
-          Today, I help busy women, moms, and families navigate weight gain, low energy,
-          and metabolic shifts through three kinds of support.
+          Sustainable fat loss isn’t about eating less and exercising more—it’s about supporting
+          the systems that drive your metabolism, hormones, and mindset.
+        </p>
+        <p>
+          Today, I help busy women,
+          moms, and families navigate weight gain, low energy, and metabolic shifts through:
         </p>
         <ul>
           <li>
-            <strong>Personalized, family-friendly weekly meal plans.</strong> I build
-            your plan around your schedule and family meals so you don’t have to cook separate dishes.
+            <strong>Personalized, family-friendly weekly meal plans:</strong> Built around your
+            schedule and family meals so you never have to cook separate dishes.
           </li>
           <li>
-            <strong>Tailored home workout guidance.</strong> You’ll get practical movement
-            plans that fit your routine, with optional live coaching on your form.
+            <strong>Tailored home workout guidance:</strong> Practical movement plans and optional
+            live form coaching that fit real life.
           </li>
           <li>
-            <strong>Deep, judgment-free emotional support.</strong> In confidential weekly
-            coaching calls, we’ll explore the thoughts and habits that may be holding you back.
+            <strong>Deep, judgment-free emotional support:</strong> Confidential weekly coaching
+            calls focused on the mental and behavioral blocks holding you back—not just meal plans.
           </li>
         </ul>
         <p>
-          <strong>Coach first, never an influencer.</strong> I don’t do brand deals.
-          My coaching is grounded in science, real experience, and habits you can sustain.
+          <strong>Coach first, never an influencer:</strong> no brand deals, just science-backed
+          facts, real experience, and lasting consistency. Explore my coaching programs or book
+          your free, zero-pressure clarity call below! 👇
         </p>
-        <p>Explore my coaching programs or book a free, zero-pressure clarity call below! 👇</p>
         <div className="about-actions">
           <button className="btn btn-primary" onClick={() => onNavigate('/packages')}>
             Explore Coaching Programs
@@ -78,6 +87,10 @@ function About({ onNavigate }) {
             Book a Free Clarity Call
           </a>
         </div>
+      </div>
+      <div className="about-details">
+        <p>🌱 Fat Loss | Metabolic Health | Hormone Health | Fitness</p>
+        <p>📍 USA (100% Virtual Coaching Worldwide)</p>
       </div>
     </section>
   )
