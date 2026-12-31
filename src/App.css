@@ -1043,12 +1043,16 @@
     display: contents;
   }
 
-  .about-opening h1 {
-    order: -4;
-  }
-
+  .about-opening h1,
   .about-intro {
     order: -2;
+  }
+
+  .about-portrait {
+    order: -1;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
   }
 
   .about-bio {
@@ -1056,16 +1060,8 @@
   }
 
   .about-park {
-    order: -1;
     max-width: 360px;
     margin: 0 auto 24px;
-  }
-
-  .about-portrait {
-    order: -3;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
   }
 
   .about-signature {
