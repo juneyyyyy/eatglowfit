@@ -1039,17 +1039,30 @@
     flex-direction: column;
   }
 
+  .about-opening {
+    display: contents;
+  }
+
+  .about-opening h1 {
+    order: -4;
+  }
+
+  .about-intro {
+    order: -2;
+  }
 
   .about-bio {
     padding: 0;
   }
 
   .about-park {
+    order: -1;
     max-width: 360px;
     margin: 0 auto 24px;
   }
 
   .about-portrait {
+    order: -3;
     width: 100%;
     max-width: 360px;
     margin: 0 auto;
